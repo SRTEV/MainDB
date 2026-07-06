@@ -72,6 +72,20 @@ CREATE TABLE Rental (
     FOREIGN KEY (Rental_PlanID) REFERENCES Rental_Plan(ID)
 );
 
+CREATE TABLE Route_History (
+    ID int NOT NULL AUTO_INCREMENT,
+    VehicleID int NOT NULL,
+    RentalID int, 
+    Position_X decimal(9, 6) NOT NULL,
+    Position_Y decimal(9, 6) NOT NULL,
+    Battery_level tinyint,
+    Speed decimal(6, 2) DEFAULT 0,
+    Recorded_at timestamp DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (ID),
+    FOREIGN KEY (VehicleID) REFERENCES Vehicle(ID),
+    FOREIGN KEY (RentalID) REFERENCES Rental(ID)
+);
+
 CREATE TABLE Payment (
     ID int NOT NULL AUTO_INCREMENT, 
     Status varchar(255) NOT NULL, 
