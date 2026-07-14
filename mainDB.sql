@@ -1,11 +1,11 @@
-
 CREATE DATABASE IF NOT EXISTS diplom;
 USE diplom;
 
 CREATE TABLE Role (ID int NOT NULL AUTO_INCREMENT, Role_name varchar(50) NOT NULL UNIQUE, PRIMARY KEY (ID));
 CREATE TABLE Card (ID int NOT NULL AUTO_INCREMENT, card_number varchar(255) UNIQUE, expiry_date date, CVV_code varchar(4), PRIMARY KEY (ID));
 CREATE TABLE Vehicle_Type (ID int NOT NULL AUTO_INCREMENT, Name varchar(255) NOT NULL, PRIMARY KEY (ID));
-CREATE TABLE Vechicle_Status (ID int NOT NULL AUTO_INCREMENT, Name varchar(255) NOT NULL, PRIMARY KEY (ID));
+
+CREATE TABLE Vehicle_Status (ID int NOT NULL AUTO_INCREMENT, Name varchar(255) NOT NULL, PRIMARY KEY (ID));
 
 CREATE TABLE `User` (
     ID int NOT NULL AUTO_INCREMENT, 
@@ -39,10 +39,10 @@ CREATE TABLE Vehicle (
     Model varchar(255), 
     Deleted tinyint(1), 
     Vehicle_TypeID int NOT NULL, 
-    Vechicle_StatusID int NOT NULL, 
+    Vehicle_StatusID int NOT NULL, 
     PRIMARY KEY (ID),
     FOREIGN KEY (Vehicle_TypeID) REFERENCES Vehicle_Type(ID),
-    FOREIGN KEY (Vechicle_StatusID) REFERENCES Vechicle_Status(ID)
+    FOREIGN KEY (Vehicle_StatusID) REFERENCES Vehicle_Status(ID)
 );
 
 CREATE TABLE Rental_Plan (
