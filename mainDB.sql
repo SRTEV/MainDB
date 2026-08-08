@@ -1,11 +1,31 @@
 CREATE DATABASE IF NOT EXISTS diplom;
 USE diplom;
 
-CREATE TABLE Role (ID int NOT NULL AUTO_INCREMENT, Role_name varchar(50) NOT NULL UNIQUE, PRIMARY KEY (ID));
-CREATE TABLE Card (ID int NOT NULL AUTO_INCREMENT, card_number varchar(255) UNIQUE, expiry_date date, CVV_code varchar(4), PRIMARY KEY (ID));
-CREATE TABLE Vehicle_Type (ID int NOT NULL AUTO_INCREMENT, Name varchar(255) NOT NULL, PRIMARY KEY (ID));
+CREATE TABLE Role (
+    ID int NOT NULL AUTO_INCREMENT, 
+    Role_name varchar(50) NOT NULL UNIQUE, 
+    PRIMARY KEY (ID)
+);
 
-CREATE TABLE Vehicle_Status (ID int NOT NULL AUTO_INCREMENT, Name varchar(255) NOT NULL, PRIMARY KEY (ID));
+CREATE TABLE Card (
+    ID int NOT NULL AUTO_INCREMENT, 
+    card_number varchar(255) UNIQUE, 
+    expiry_date date, 
+    CVV_code varchar(4), 
+    PRIMARY KEY (ID)
+);
+
+CREATE TABLE Vehicle_Type (
+    ID int NOT NULL AUTO_INCREMENT, 
+    Name varchar(255) NOT NULL, 
+    PRIMARY KEY (ID)
+);
+
+CREATE TABLE Vehicle_Status (
+    ID int NOT NULL AUTO_INCREMENT, 
+    Name varchar(255) NOT NULL, 
+    PRIMARY KEY (ID)
+);
 
 CREATE TABLE `User` (
     ID int NOT NULL AUTO_INCREMENT, 
@@ -38,6 +58,7 @@ CREATE TABLE Vehicle (
     Scan_time timestamp, 
     Model varchar(255), 
     Deleted tinyint(1), 
+    In_Zone BOOLEAN, -- Додана нова колонка
     Vehicle_TypeID int NOT NULL, 
     Vehicle_StatusID int NOT NULL, 
     PRIMARY KEY (ID),
@@ -174,7 +195,7 @@ CREATE TABLE Zone (
     ID int NOT NULL AUTO_INCREMENT, 
     Name varchar(255) NOT NULL, 
     Coordinates TEXT, 
-    Is_Restricted_area tinyint(1), 
+    -- Поле Is_Restricted_area успішно видалено
     Created_at timestamp NOT NULL, 
     Updated_at timestamp NULL, 
     Vehicle_TypeID int NOT NULL, 
