@@ -58,7 +58,7 @@ CREATE TABLE Vehicle (
     Scan_time timestamp, 
     Model varchar(255), 
     Deleted tinyint(1), 
-    In_Zone BOOLEAN, -- Додана нова колонка
+    In_Zone BOOLEAN, 
     Vehicle_TypeID int NOT NULL, 
     Vehicle_StatusID int NOT NULL, 
     PRIMARY KEY (ID),
@@ -85,7 +85,7 @@ CREATE TABLE Rental (
     Distance_Start int NOT NULL, 
     Distance_end int, 
     UserID int NOT NULL, 
-    VehicleID int NOT NULL UNIQUE, 
+    VehicleID int NOT NULL, 
     Rental_PlanID int NOT NULL, 
     PRIMARY KEY (ID),
     FOREIGN KEY (UserID) REFERENCES `User`(ID),
@@ -195,7 +195,6 @@ CREATE TABLE Zone (
     ID int NOT NULL AUTO_INCREMENT, 
     Name varchar(255) NOT NULL, 
     Coordinates TEXT, 
-    -- Поле Is_Restricted_area успішно видалено
     Created_at timestamp NOT NULL, 
     Updated_at timestamp NULL, 
     Vehicle_TypeID int NOT NULL, 
